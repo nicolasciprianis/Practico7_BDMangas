@@ -1,3 +1,19 @@
 2026-07-20 20:09:51 [ERROR] Error al cargar inicial: Public Key Retrieval is not allowed
 2026-07-20 20:17:59 [INFO] Busqueda: "No"
 2026-07-20 20:18:07 [INFO] Busqueda: "n"
+2026-07-21 00:41:27 [INFO] HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-21 00:42:47 [INFO] HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-21 00:44:21 [INFO] HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-21 00:46:04 [INFO] HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-21 05:16:19 [INFO] HHH000412: Hibernate ORM core version 6.4.4.Final
+2026-07-21 05:16:19 [INFO] HHH000026: Second-level cache disabled
+2026-07-21 05:16:19 [WARN] HHH10001002: Using built-in connection pool (not intended for production use)
+2026-07-21 05:16:19 [INFO] HHH10001005: Loaded JDBC driver class: com.mysql.cj.jdbc.Driver
+2026-07-21 05:16:19 [INFO] HHH10001012: Connecting with JDBC URL [jdbc:mysql://localhost:3306/manga_db?useSSL=false&serverTimezone=UTC]
+2026-07-21 05:16:19 [INFO] HHH10001001: Connection properties: {user=root, password=****}
+2026-07-21 05:16:19 [INFO] HHH10001003: Autocommit mode: false
+2026-07-21 05:16:19 [INFO] HHH10001115: Connection pool size: 20 (min=1)
+2026-07-21 05:16:20 [WARN] HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-21 05:16:21 [INFO] HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-07-21 05:16:21 [INFO] HHH10001501: Connection obtained from JdbcConnectionAccess [org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess@3133af62] for (non-JTA) DDL execution was not in auto-commit mode; the Connection 'local transaction' will be committed and the Connection will be set into auto-commit mode.
+2026-07-21 05:17:14 [INFO] Manga creado: Hola

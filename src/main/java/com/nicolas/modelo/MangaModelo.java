@@ -1,17 +1,20 @@
 package com.nicolas.modelo;
 
-import com.nicolas.dao.MangaDAO;
+import com.nicolas.config.HibernateSessionManager;
+import com.nicolas.dao.HibernateMangaDao;
+import com.nicolas.dao.MangaDao;
+import com.nicolas.factory.MySqlPersistenceFactory;
+import com.nicolas.factory.PersistenceFactory;
 import org.apache.logging.log4j.*;
 
 import java.beans.*;
-import java.sql.SQLException;
 import java.util.List;
 
 public class MangaModelo {
 
     private static final Logger logger = LogManager.getRootLogger();
 
-    private final MangaDAO dao = new MangaDAO();
+    private final MangaDao dao;
     private final PropertyChangeSupport observado = new PropertyChangeSupport(this);
 
     private List<Manga> mangas;
@@ -20,41 +23,47 @@ public class MangaModelo {
     private int porPagina = 20;
     private int totalPaginas = 1;
 
+    public MangaModelo() {
+        PersistenceFactory persistenceFactory = new MySqlPersistenceFactory();
+        HibernateSessionManager.initialize(persistenceFactory);
+        this.dao = new HibernateMangaDao();
+    }
+
     public void addObserver(PropertyChangeListener listener) {
         observado.addPropertyChangeListener(listener);
     }
 
-    public void crear(Manga manga) throws SQLException {
-        dao.crear(manga);
+    public void crear(Manga manga) {
+        dao.save(manga);
         logger.info("Manga creado: " + manga.getTitulo());
         recargar();
     }
 
-    public void actualizar(Manga manga) throws SQLException {
-        dao.actualizar(manga);
+    public void actualizar(Manga manga) {
+        dao.update(manga);
         logger.info("Manga actualizado: id=" + manga.getId() + " titulo=" + manga.getTitulo());
         recargar();
     }
 
-    public void eliminar(int id) throws SQLException {
-        dao.eliminar(id);
+    public void eliminar(int id) {
+        dao.deleteById(id);
         logger.info("Manga eliminado: id=" + id);
         recargar();
     }
 
-    public void buscar(String texto) throws SQLException {
+    public void buscar(String texto) {
         this.busqueda = texto;
         this.pagina = 1;
         logger.info("Busqueda: \"" + texto + "\"");
         recargar();
     }
 
-    public void irAPagina(int nuevaPagina) throws SQLException {
+    public void irAPagina(int nuevaPagina) {
         this.pagina = nuevaPagina;
         recargar();
     }
 
-    private void recargar() throws SQLException {
+    private void recargar() {
         int total = dao.contarTotal(busqueda);
         this.totalPaginas = (int) Math.ceil((double) total / porPagina);
         if (totalPaginas == 0) totalPaginas = 1;
@@ -63,7 +72,7 @@ public class MangaModelo {
         observado.firePropertyChange("CAMBIO", null, this);
     }
 
-    public void cargarInicial() throws SQLException {
+    public void cargarInicial() {
         recargar();
     }
 
